@@ -1,0 +1,25 @@
+# Segredos e credenciais
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+credentials*
+*secret*
+*token*
+
+# Imagens de equipamentos e máquinas virtuais
+*.ova
+*.ovf
+*.vmdk
+*.qcow2
+*.img
+*.iso
+*.bin
+
+# Temporários
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
