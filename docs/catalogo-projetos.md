@@ -7,7 +7,7 @@
 - Laboratório PNETLab 4.2.10 em VMware Workstation, modo offline, rede interna 10.8.8.0/24 com saída para a internet e adaptador bridged isolado.
 - Computador hospedeiro com 8 GB de RAM; VM do PNETLab com 4 GB de RAM, 16 vCPU e disco de 100 GB.
 - Repositório privado `jeancarlosfabricio/portfolio-seguranca-redes`, com push inicial já feito.
-- Imagens disponíveis no PNETLab: **nenhuma** em 19/12/2026. Stack inicial escolhida por leveza e licenciamento: OPNsense, MikroTik CHR, Alpine Linux e VPCS.
+- Imagens disponíveis no PNETLab: **nenhuma** em 19/12/2026. Stack inicial escolhida por leveza e licenciamento: pfSense CE, MikroTik CHR, Alpine Linux e VPCS.
 - Snapshot final isolado do P00: **a confirmar**.
 
 ## Projetos

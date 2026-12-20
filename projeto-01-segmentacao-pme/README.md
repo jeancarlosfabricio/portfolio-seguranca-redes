@@ -1,6 +1,6 @@
 # Projeto 01 — Segmentação de rede de PME com firewall, VLANs e DMZ
 
-> Estado: desenho aguardando aprovação. Nenhuma configuração foi aplicada ainda.  
+> Estado: desenho aprovado para iniciar a Fase 0 de imagens. Nenhuma configuração foi aplicada ainda.  
 > Ambiente: laboratório isolado no PNETLab, simulando uma PME fictícia.
 
 ## 1. Problema observado
@@ -16,7 +16,7 @@ O firewall é o ponto de decisão entre segmentos. O switch transporta as VLANs 
 ```mermaid
 flowchart TB
     EXT["Cliente externo simulado<br/>198.51.100.50"] --> WAN["WAN simulada<br/>198.51.100.0/24"]
-    WAN --> FW["Firewall OPNsense<br/>WAN 198.51.100.2"]
+    WAN --> FW["Firewall pfSense CE<br/>WAN 198.51.100.2"]
     FW -->|"trunk 802.1Q"| SW["Switch MikroTik CHR<br/>bridge com VLAN filtering"]
     SW --> U["VLAN 10 Usuários<br/>10.10.10.0/24"]
     SW --> S["VLAN 20 Servidores<br/>10.10.20.0/24"]
@@ -61,7 +61,7 @@ WAN simulada: `198.51.100.0/24`, faixa TEST-NET-2 reservada para documentação.
 
 | Tecnologia | Função | Justificativa | Alternativa e trade-off |
 |---|---|---|---|
-| OPNsense | Firewall, NAT, DHCP, DNS e Suricata | Aberto, download e uso sem licença, interface e conceitos próximos ao pfSense, IDS integrado | pfSense tem maior reconhecimento e Jean já conhece, mas a obtenção da imagem atual é menos direta; a troca futura é simples porque o desenho é neutro |
+| pfSense CE | Firewall, NAT, DHCP, DNS e pacote Suricata | Jean já conhece, é reconhecido no mercado e o mínimo oficial é 1 GB de RAM, compatível com o laboratório | OPNsense foi descartado nesta fase porque a documentação oficial indica mínimo de 3 GB de RAM e instalador precisando de 3 GB, incompatível com a VM de 4 GB somada aos demais nós |
 | MikroTik CHR | Switch gerenciável simulado | Leve, imagem oficial, bridge com VLAN filtering e configuração exportável; licença gratuita limita throughput, irrelevante no laboratório | Cisco IOL/vIOS seria mais próximo de alguns ambientes corporativos, mas exige licença válida que Jean não tem; Open vSwitch é livre, porém menos parecido com switch de PME |
 | Alpine Linux | Servidores, estações e atacante controlado | Muito leve, rápido de clonar e suficiente para HTTP, SSH, nmap e serviços simples | Debian é mais familiar e completo, mas consome mais disco e RAM; Kali e Windows são pesados demais para a VM de 4 GB |
 | VPCS | Hosts simples de teste | Consumo quase nulo para validar IP, gateway e alcance | Não substitui um sistema real para testes de serviço e ataque |
@@ -71,7 +71,7 @@ WAN simulada: `198.51.100.0/24`, faixa TEST-NET-2 reservada para documentação.
 
 | Nó | RAM planejada |
 |---|---:|
-| OPNsense | 1.024 MB |
+| pfSense CE | 1.024 MB |
 | MikroTik CHR | 256 MB |
 | Servidor interno Alpine | 256 MB |
 | Servidor web DMZ Alpine | 256 MB |
@@ -86,7 +86,7 @@ Somando a base do PNETLab, o desenho cabe nos 4 GB da VM com margem pequena. Nó
 
 ### Fase 0 — Imagens e inventário
 
-Baixar somente de fontes oficiais, registrar versão, origem, licença e hash quando disponível. Importar OPNsense, MikroTik CHR e Alpine; validar um nó de cada vez antes de montar a topologia.
+Baixar somente de fontes oficiais, registrar versão, origem, licença e hash quando disponível. Importar MikroTik CHR, Alpine e pfSense CE, nessa ordem, validando um nó de cada vez antes de montar a topologia. O inventário fica em `docs/inventario-imagens.md`.
 
 ### Fase 1 — Base L2/L3
 

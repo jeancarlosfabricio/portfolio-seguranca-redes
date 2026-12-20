@@ -1,6 +1,6 @@
 # P00 — Checklist de fechamento da fundação do PNETLab
 
-**Estado em 19/12/2026, noite:** a VM do PNETLab 4.2.10 ligou no VMware sem o aviso de VT-x/EPT, depois do diagnóstico e da correção do VBS/Integridade de Memória/cenário WindowsHello. A tela inicial Online/Offline apareceu. Falta fechar a instalação limpa antes de começar qualquer laboratório.
+**Estado em 19/12/2026, noite:** PNETLab 4.2.10 no ar no VMware com VT-x/EPT validado, modo offline, senhas padrão web e root trocadas, rede NAT interna 10.8.8.0/24 com IP estático 10.8.8.10, adaptador bridged isolado de forma persistente e repositório privado no GitHub com push inicial feito. Decisão registrada: não atualizar o Ubuntu nem o PNETLab agora; atualização fica para janela de manutenção própria. Falta apenas confirmar o snapshot final já isolado e a exclusão do snapshot intermediário para declarar o P00 fechado e abrir o P01.
 
 > Não envie nenhuma senha nova no chat nem coloque senha neste documento, no diário ou na descrição do snapshot. Guarde as senhas no seu gerenciador.
 
@@ -139,16 +139,16 @@ Somente depois das duas senhas trocadas, das verificações acima e da rede 10.8
 
 Atenção: snapshot não é backup. Se um dia você reverter para ele, as senhas voltam ao estado daquele momento. Backup/exportação dos labs entra como rotina separada a cada projeto concluído.
 
-> **Pendência única do P00 — identificar os adaptadores pelo MAC (19/12/2026, noite):** Jean relatou que, com o Network Adapter 2 desligado, perde SSH e web. Isso indica que a numeração dos adaptadores no VMware não corresponde à ordem `eth0`/`eth1` do Linux: o adaptador que ele desligou é provavelmente o de gestão. Identificar em **VM Settings → cada Network Adapter → Advanced** pelo MAC: final `38:2a` = `eth0`/`pnet0` (gestão, 10.8.8.10, fica em NAT conectado); final `38:34` = `eth1`/`pnet1` (pegou IPv6 global da rede da casa, é esse que deve ficar desconectado ou em rede interna isolada). Depois de isolar, validar com `ip -br a` (sem IPv6 global na `pnet1`) e acesso a http://10.8.8.10.
+> **Isolamento resolvido (19/12/2026, noite):** adaptadores identificados pelo MAC — Network Adapter = NAT, final `38:2A`, gestão `eth0`/`pnet0` em 10.8.8.10; Network Adapter 2 = Bridged, final `38:34`, `eth1`/`pnet1`. Jean desmarcou **Connected** e **Connect at power on** do adaptador 2, confirmou SSH e web em 10.8.8.10 só pelo NAT e, após reboot, `eth1`/`pnet1` subiram **DOWN**, sem IPv6 global. Senhas padrão web e root confirmadas como trocadas.
 >
-> **Cuidado com o snapshot já tirado:** no VMware, reverter um snapshot também restaura a configuração da VM (adaptadores incluídos) do momento em que ele foi criado. Como este snapshot nasceu antes do isolamento do adaptador da rede da casa, um revert futuro desfaz o isolamento. Depois de isolar e validar, tirar um snapshot final do P00 já isolado (e só então avaliar apagar o intermediário) ou registrar aqui que todo revert exige re-isolar o adaptador `38:34` antes de usar o lab.
+> **Pendência única do P00 — snapshot final:** no VMware, reverter um snapshot também restaura a configuração da VM (adaptadores incluídos). O snapshot intermediário nasceu antes do isolamento, então um revert para ele religaria o bridged. Falta Jean confirmar que tirou o snapshot final já isolado (nome sugerido: `P00-instalacao-limpa-isolada-2026-12-19`, descrição sem senhas) e apagou o intermediário. Só com essa confirmação o P00 é declarado fechado e o P01 é aberto.
 
 ## Evidências para fechar o P00
 
-Mandar apenas estes três prints, sem senhas:
+Já recebidas em 19/12/2026, sem senhas: configurações da VM e dos adaptadores no VMware, saída dos comandos do item 3 (`/dev/kvm`, `vmx`, 16 vCPU, 3,8 GiB RAM, disco 97G), testes de rede do item 4 (IP estático, gateway, internet e DNS) e `ip -br a` pós-reboot com `pnet1` DOWN.
 
-1. configurações da VM no VMware mostrando CPU, RAM, disco, rede e virtualização aninhada;
-2. saída dos comandos do item 3;
-3. Virtual Network Editor mostrando o VMnet8 em 10.8.8.0/24 e os testes de rede do item 4.
+Falta só a confirmação do snapshot final isolado e da exclusão do intermediário. Com ela, o P00 fecha e o P01 — rede de PME segmentada, dimensionado para os 4 GB da VM — é aberto como `01-rede-pme-segmentada/` no repositório.
+## Fechamento
 
-Com isso, o diário do P00 pode ser fechado com causa raiz, correções, custo de segurança no Windows, reversão documentada e estado final validado. Só então começa o P01.
+- [x] Snapshot final isolado confirmado por Jean em 19/12/2026.
+- [ ] Confirmar exclusão do snapshot intermediário ou registrar decisão de mantê-lo sem uso para revert.
