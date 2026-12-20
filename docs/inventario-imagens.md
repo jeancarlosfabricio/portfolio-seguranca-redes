@@ -20,7 +20,7 @@ O desenho inicial cogitou OPNsense com 1 GB de RAM. A documentação oficial do 
 
 | Imagem | Versão | Fonte oficial | Licença | Hash conferido | Pasta no PNETLab | Boot testado |
 |---|---|---|---|---|---|---|
-| MikroTik CHR | 7.25.3 | MikroTik Download, seção Cloud Hosted Router, RAW `chr-7.25.3.img.zip` | Free, 1 Mbit/s por interface | SHA256 `ef2a64816834a4b178a7e21e2976377b3dd5c79dff4cba9d2e3deb3b0518b1d5` conferido com OK em 19/12/2026 | `/opt/unetlab/addons/qemu/mikrotik-7.25.3/virtioa.qcow2` | pendente |
+| MikroTik CHR | 7.25.3 | MikroTik Download, seção Cloud Hosted Router, RAW `chr-7.25.3.img.zip` | Free, 1 Mbit/s por interface | SHA256 `ef2a64816834a4b178a7e21e2976377b3dd5c79dff4cba9d2e3deb3b0518b1d5` conferido com OK em 19/12/2026 | `/opt/unetlab/addons/qemu/mikrotik-7.25.3/virtioa.qcow2` | sim, confirmado por Jean em 19/12/2026 via HTML Console |
 | Alpine Linux | a baixar | Alpine Linux, cloud images QCOW2 x86_64 ou ISO virt | Licenças livres dos componentes | pendente | pendente | pendente |
 | pfSense CE | a baixar | pfSense/Netgate, Netgate Installer AMD64 ISO | CE gratuita; conta gratuita na loja Netgate para baixar o instalador | pendente | pendente | pendente |
 | VPCS | embutido no PNETLab | PNETLab | conforme PNETLab | não aplicável | não aplicável | pendente |
@@ -37,4 +37,4 @@ O desenho inicial cogitou OPNsense com 1 GB de RAM. A documentação oficial do 
 
 ## Registro de importação
 
-- **MikroTik CHR 7.25.3, 19/12/2026:** download oficial de 43,33 MB, hash SHA256 conferido com OK, imagem RAW de 128 MB convertida para QCOW2 de 45 MB em disco, permissões corrigidas. Falta o teste de boot em lab descartável.
+- **MikroTik CHR 7.25.3, 19/12/2026:** download oficial de 43,33 MB, hash SHA256 conferido com OK, imagem RAW de 128 MB convertida para QCOW2 de 45 MB em disco, permissões corrigidas. Boot confirmado por Jean em 19/12/2026 via HTML Console, sem pacote cliente no Windows.
