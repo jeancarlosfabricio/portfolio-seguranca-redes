@@ -6,12 +6,14 @@ Projetos práticos de infraestrutura, redes e segurança, documentados com cená
 
 - **P00 — Fundação do laboratório PNETLab:** em fechamento. Laboratório isolado em rede interna com saída para a internet, IP estático, virtualização aninhada validada e adaptador bridged isolado.
 - **Estudo de caso de monitoramento de CFTV e rede:** documento anonimizado de um ambiente real com Zabbix, Grafana e SNMPv3.
-- **P01 — Rede de PME segmentada:** próximo projeto, ainda não iniciado.
+- **Projeto 01 — Segmentação de PME com firewall, VLANs e DMZ:** desenho pronto, aguardando aprovação para implementação.
 
 ## Estrutura
 
 - `00-laboratorio/` — diário e checklist de fechamento da fundação do laboratório.
-- `projetos/` — estudos de caso e projetos documentados.
+- `projeto-01-segmentacao-pme/` — desenho, fases, testes e runbook do primeiro projeto de laboratório.
+- `projetos/` — estudos de caso baseados em experiência real anonimizada.
+- `docs/` — catálogo, templates, glossário e convenções.
 - `plano-laboratorio-pnetlab.md` — sequência planejada de projetos do laboratório.
 - `modelo-documentacao-projeto.md` — modelo usado para documentar cada projeto.
 - `estrutura-e-inventario.md` — inventário honesto do portfólio e regras de publicação.
